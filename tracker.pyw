@@ -441,4 +441,11 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:
+        import traceback
+        log_err = BASE_DIR / "tracker_error.log"
+        with log_err.open("a", encoding="utf-8") as f:
+            f.write(f"\n--- {date.today().isoformat()} ---\n")
+            f.write(traceback.format_exc())
