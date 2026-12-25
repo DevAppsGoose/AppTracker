@@ -2,8 +2,6 @@
 
 Lightweight Windows screen time and application usage tracker with a modern UI (**Dark**, **Light**, and **Glass** themes), system tray integration, and 100% local JSON storage.
 
-![AppTracker Themes](https://github.com/user-attachments/assets/ab26716a-1361-498c-89df-7c2fa3a5af47)
-
 ## Features
 
 - **Automatic Background Tracking** — monitors visible foreground applications without impacting system performance (~44.5 MB RAM, ~0.2% CPU).
