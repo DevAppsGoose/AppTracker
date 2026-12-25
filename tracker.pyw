@@ -5,6 +5,10 @@
 Також зберігає шляхи до .exe у app_paths.json та враховує винятки з excluded.json.
 """
 
+import applog
+
+applog.install("tracker")
+
 import ctypes
 import json
 import os
@@ -24,11 +28,14 @@ EXCLUDED_PATH = BASE_DIR / "excluded.json"
 INTERVAL = 1              # секунд між вимірюваннями
 FLUSH_EVERY = 1           # записуємо на диск щосекунди
 IDLE_LIMIT = 180          # секунд бездіяльності для звичайних програм (3 хв)
+FLUSH_HIDDEN = 10         # step2: інтервал запису, коли вікна статистики не видно
 SLEEP_GAP = 10            # розрив більший за це — сон/гібернація, не рахуємо
 MIN_VISIBLE_RATIO = 0.25  # мінімум 25% площі вікна має бути не перекрито
 ERROR_ALREADY_EXISTS = 183
+# [patch:exit-stops-tracker]
+STOP_EVENT = "Local\\LocalScreenTimeTracker.stop"
+WAIT_OBJECT_0 = 0
 
-UI_WINDOW_TITLE = "Екранний час"
 GWL_EXSTYLE = -20
 WS_EX_TOOLWINDOW = 0x00000080
 WS_EX_APPWINDOW = 0x00040000
@@ -59,6 +66,7 @@ EXCLUDED = {
     "logonui.exe", "winlogon.exe", "csrss.exe", "consent.exe",
     "runtimebroker.exe", "backgroundtaskhost.exe", "widgets.exe",
     "widgetservice.exe", "fontdrvhost.exe", "taskhostw.exe",
+    "apptrackerui.exe", "apptracker.exe",
 }
 
 
@@ -164,8 +172,33 @@ kernel32.GetTickCount.argtypes = []
 kernel32.GetTickCount.restype = wintypes.DWORD
 kernel32.CreateMutexW.argtypes = [ctypes.c_void_p, wintypes.BOOL, wintypes.LPCWSTR]
 kernel32.CreateMutexW.restype = wintypes.HANDLE
+kernel32.CreateEventW.argtypes = [
+    ctypes.c_void_p, wintypes.BOOL, wintypes.BOOL, wintypes.LPCWSTR
+]
+kernel32.CreateEventW.restype = wintypes.HANDLE
+kernel32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+kernel32.WaitForSingleObject.restype = wintypes.DWORD
 
 _mutex_handle = None
+
+# step2: назви вікна UI всіма мовами інтерфейсу
+UI_TITLES = ("Екранний час", "Screen Time", "Czas ekranowy", "Bildschirmzeit",
+             "Tempo di utilizzo", "Temps d’écran", "Tiempo de pantalla",
+             "Tempo de tela")
+
+user32.FindWindowW.argtypes = [wintypes.LPCWSTR, wintypes.LPCWSTR]
+user32.FindWindowW.restype = wintypes.HWND
+
+_proc_cache: dict[tuple[int, int], tuple[str, str]] = {}  # (hwnd, pid)
+_log_cache: tuple | None = None  # (signature, data)
+
+
+def ui_on_screen() -> bool:
+    for title in UI_TITLES:
+        hwnd = user32.FindWindowW("TkTopLevel", title)
+        if hwnd and user32.IsWindowVisible(hwnd) and not user32.IsIconic(hwnd):
+            return True
+    return False
 
 
 def already_running() -> bool:
@@ -236,7 +269,7 @@ def _is_candidate_window(hwnd) -> bool:
     if not user32.IsWindowVisible(hwnd) or user32.IsIconic(hwnd):
         return False
     title = window_title(hwnd)
-    if not title or title == UI_WINDOW_TITLE:
+    if not title or title in UI_TITLES:
         return False
 
     cls = window_class(hwnd)
@@ -272,9 +305,14 @@ def process_for_window(hwnd) -> tuple[str, str | None] | None:
     user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
     if not pid.value:
         return None
+    key = (hwnd, pid.value)
+    cached = _proc_cache.get(key)
+    if cached:
+        return cached
     try:
         proc = psutil.Process(pid.value)
         name = proc.name()
+        framed = name.lower() == "applicationframehost.exe"
         if name.lower() == "applicationframehost.exe":
             real_pid = _uwp_real_pid(hwnd, pid.value)
             if real_pid != pid.value:
@@ -286,7 +324,13 @@ def process_for_window(hwnd) -> tuple[str, str | None] | None:
             path = None
     except (psutil.Error, OSError):
         return None
-    return (name, path) if name else None
+    if not name:
+        return None
+    if path and not framed:  # UWP-вікно може змінити дочірній процес
+        if len(_proc_cache) > 512:
+            _proc_cache.clear()
+        _proc_cache[key] = (name, path)
+    return (name, path)
 
 
 def visible_apps(user_excluded: set[str]) -> dict[str, str | None]:
@@ -360,36 +404,73 @@ def load_json(path: Path) -> dict:
     return {}
 
 
-def save_json(path: Path, data: dict) -> bool:
+def save_json(path: Path, data: dict) -> tuple[int, int] | None:
     tmp = path.with_name(path.name + ".tmp")
     with tmp.open("w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    sig = file_signature(tmp) or (0, 0)  # rename зберігає mtime і розмір
     for _ in range(5):
         try:
             os.replace(tmp, path)
-            return True
+            return sig
         except PermissionError:
             time.sleep(0.05)
-    return False
+    return None
+
+
+def read_log_strict() -> dict | None:
+    """None: the file is busy, try later. Never treat that as an empty history."""
+    try:
+        with LOG_PATH.open("r", encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict):
+            return data
+    except FileNotFoundError:
+        return {}
+    except OSError:
+        applog.log.warning("time_log.json is busy", exc_info=True)
+        return None
+    except ValueError:
+        applog.log.error("time_log.json is corrupted", exc_info=True)
+    backup = LOG_PATH.with_name(f"time_log.corrupt-{int(time.time())}.json")
+    os.replace(LOG_PATH, backup)  # keep it for recovery
+    applog.log.error("Damaged log moved to %s", backup.name)
+    return {}
 
 
 def flush(pending: dict[tuple[str, str], int]) -> None:
+    global _log_cache
     if not pending:
         return
     try:
-        data = load_json(LOG_PATH)
+        sig = file_signature(LOG_PATH)
+        if _log_cache and sig == _log_cache[0]:
+            data = _log_cache[1]
+        else:
+            data = read_log_strict()
+        _log_cache = None  # відновлюється лише після успішного запису
+        if data is None:
+            return
         for (day, exe), secs in pending.items():
             apps = data.setdefault(day, {})
             apps[exe] = int(apps.get(exe, 0)) + secs
-        if save_json(LOG_PATH, data):
+        written = save_json(LOG_PATH, data)
+        if written:
             pending.clear()
+            _log_cache = (written, data)
+        else:
+            applog.log.warning("time_log.json is locked, will retry")
     except Exception:
-        pass
+        applog.log.exception("Saving statistics failed")
 
 
 def main() -> None:
     if already_running():
         return
+    applog.session_start("tracker")
+    stop_event = kernel32.CreateEventW(None, True, False, STOP_EVENT)
+    if not stop_event:
+        raise ctypes.WinError(ctypes.get_last_error())
 
     known_paths: dict[str, str] = load_json(PATHS_PATH)
     user_excluded: set[str] = load_user_excluded()
@@ -399,8 +480,7 @@ def main() -> None:
     last = time.monotonic()
     last_flush = last
 
-    while True:
-        time.sleep(INTERVAL)
+    while kernel32.WaitForSingleObject(stop_event, INTERVAL * 1000) != WAIT_OBJECT_0:
         now = time.monotonic()
         elapsed = now - last
         last = now
@@ -433,19 +513,24 @@ def main() -> None:
                     if paths_dirty:
                         save_json(PATHS_PATH, known_paths)
         except Exception:
-            pass
+            applog.log.exception("Tracking step failed")
 
-        if pending and now - last_flush >= FLUSH_EVERY:
+        if pending and now - last_flush >= (
+                FLUSH_EVERY if ui_on_screen() else FLUSH_HIDDEN):
             flush(pending)
             last_flush = now
+
+    for _ in range(3):  # stop requested: save what is still in memory
+        flush(pending)
+        if not pending:
+            break
+        time.sleep(0.1)
+    applog.log.info("Tracker stopped on request")
 
 
 if __name__ == "__main__":
     try:
         main()
-    except Exception as e:
-        import traceback
-        log_err = BASE_DIR / "tracker_error.log"
-        with log_err.open("a", encoding="utf-8") as f:
-            f.write(f"\n--- {date.today().isoformat()} ---\n")
-            f.write(traceback.format_exc())
+    except Exception:
+        applog.log.critical("Tracker crashed", exc_info=True)
+        raise
