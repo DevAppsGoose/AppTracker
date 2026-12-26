@@ -4,7 +4,7 @@
 
 <h1>AppTracker</h1>
 
-<p><strong>Легкий офлайн-трекер екранного часу для Windows — з темами Dark, Light та Glass.</strong></p>
+<p><strong>Легкий офлайн-трекер екранного часу для Windows — з темами Темна, Світла та Прозора.</strong></p>
 
 <p>
   <a href="README.md">English</a> · <strong>Українська</strong>
