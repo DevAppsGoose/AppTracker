@@ -80,7 +80,7 @@ Real numbers measured on Windows 11 (Task Manager):
 | Component | Memory (RAM) | CPU |
 | :--- | :--- | :--- |
 | **Background tracker (`AppTracker.exe`)** | **~2.9 MB** | **0%** |
-| **UI + Background combined** | **~44.5 MB** | **~0.4%** |
+| **UI + Background combined** | **~22-30 MB** | **~0.4%** |
 
 ---
 
