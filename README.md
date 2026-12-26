@@ -1,52 +1,98 @@
-# AppTracker
+<div align="center">
 
-**English** | [Українська](README.uk.md)
+<img src="app-7.png" alt="AppTracker icon" width="120" height="120">
 
-Lightweight Windows screen time and application usage tracker with a modern UI (**Dark**, **Light**, and **Glass** themes), system tray integration, and 100% local JSON storage.
+<h1>AppTracker</h1>
 
-<img width="2688" height="1512" alt="App Tracker Themes" src="https://github.com/user-attachments/assets/13031361-1478-4129-9d70-e737674d7893" />
+<p><strong>Lightweight offline screen time tracker for Windows — with Dark, Light, and Glass themes.</strong></p>
 
-## Features
+<p>
+  <strong>English</strong> · <a href="README.uk.md">Українська</a>
+</p>
 
-- **Automatic Background Tracking** — monitors visible foreground applications without impacting system performance (~44.5 MB RAM, ~0.2% CPU).
-- **100% Local & Private** — no telemetry, no accounts, and no network requests; all statistics are stored locally in `%LOCALAPPDATA%\AppTracker`.
-- **Three Themes with Smooth Transitions** — switch between **Dark**, **Light**, and **Glass** (translucent) themes with fluid color animations.
-- **8 Languages & Installer Sync** — supports `en`, `uk`, `pl`, `de`, `it`, `fr`, `es`, `pt`; the language chosen during installation is automatically applied on first launch.
-- **Categories & Custom Colors** — organize apps with custom categories, an HSV color picker + HEX input, quick presets, and filtering.
-- **Daily Limits** — set daily usage limits for individual apps or entire categories.
-- **Merge & Split Apps** — combine related processes into a single entry so their time sums together, and split them back anytime.
-- **App Management** — rename apps, sort the list, pin the window on top, and search/restore hidden apps (with a "Restore All" button).
+<p>
+  <img src="https://img.shields.io/badge/Python-3.10+-blue?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?logo=windows&logoColor=white" alt="Windows">
+  <img src="https://img.shields.io/badge/Release-v1.2.0-orange" alt="Version">
+  <img src="https://img.shields.io/badge/License-MIT-green" alt="License">
+</p>
+
+</div>
+
+---
+
+## What is this?
+
+**AppTracker** is a small, free, open-source Windows app that tracks how much time you spend in each application — completely offline. No accounts, no telemetry, no cloud sync. Everything stays locally in `%LOCALAPPDATA%\AppTracker` as plain JSON.
+
+---
+
+## 📥 Download
+
+**[Download the latest version (v1.2.0)](../../releases/latest)**
+
+| Platform | File to download | Size |
+| :--- | :--- | :--- |
+| **Windows 10 / 11** | `AppTracker.Setup.exe` (installer) | 24.21 MB |
+
+> **Windows note:** The installer is not signed with a paid code-signing certificate, so Edge / SmartScreen may show an "unknown publisher" warning. Click **More info → Run anyway**.  
+> **VirusTotal:** `1/70` (`DeepInstinct` false positive typical for unsigned Nuitka/Inno Setup builds).  
+> **SHA-256:** `30e9128163d8c7c6bf5b79416b8e3604fca32963dcafb606edcb41cbff17140c` · [View report](https://www.virustotal.com/gui/file/30e9128163d8c7c6bf5b79416b8e3604fca32963dcafb606edcb41cbff17140c)
+
+---
+
+## 📸 Screenshots
+
+<img width="2688" height="1512" alt="App Tracker Themes" src="https://github.com/user-attachments/assets/14c1af46-3a91-42a8-aaed-9938b512005b" />
+
+---
+
+## ✨ What can it do?
+
+- **Automatic Background Tracking** — quietly logs active foreground windows without slowing down your PC.
+- **100% Local & Private** — zero network requests, zero telemetry; all data lives in `%LOCALAPPDATA%\AppTracker`.
+- **Three Themes** — **Dark**, **Light**, and **Glass** (translucent) with smooth color transitions.
+- **8 Languages & Installer Sync** — `en`, `uk`, `pl`, `de`, `it`, `fr`, `es`, `pt`; the language selected during setup is applied automatically on first launch.
+- **Categories & Custom Colors** — organize apps with categories, an HSV color picker, HEX input, and quick presets.
+- **Daily Limits** — set daily time limits for individual apps or whole categories.
+- **Merge & Split Apps** — combine related processes into one entry so their time adds up, and split them back anytime.
+- **App Management** — rename apps, sort lists, pin the window on top, and search/restore hidden apps.
 - **Daily & Weekly Views** — interactive calendar navigation and weekly usage charts.
-- **Settings Panel** — configurable break reminders and data Export / Import in CSV or JSON format.
-- **System Tray & Autostart** — runs quietly in the background with optional Windows startup integration. Clicking **Exit** in the tray cleanly shuts down both the UI and the background tracker.
-- **Smart Uninstaller** — prompts whether to keep or remove collected usage history upon uninstall.
+- **Export / Import & Breaks** — configurable break reminders and backup in CSV or JSON format.
+- **System Tray & Autostart** — runs quietly in the tray; clicking **Exit** cleanly stops both the UI and the background tracker.
+- **Smart Uninstaller** — asks whether to keep or delete your usage history when uninstalling.
 
-## Installation
+---
 
-1. Go to the [Releases](../../releases) page.
-2. Download **`AppTracker.Setup.exe`** (`v1.2.0`).
-3. Run the installer and follow the setup wizard.
+## 🚀 How to use
 
-## Security
+1. Download and run `AppTracker.Setup.exe` (pick your language during setup).
+2. Open **AppTracker** — it starts tracking active windows automatically.
+3. Click the close button (**X**) to hide it to the system tray; right-click the tray icon → **Exit** to shut down completely.
+4. Customize categories, limits, themes, or export your data from the Settings panel.
 
-The compiled installer (`AppTracker.Setup.exe`, **24.21 MB**) has been scanned on VirusTotal — **1/70 detections**.
+---
 
-> *Note: The single detection (`DeepInstinct`) is a common false positive for unsigned Python/Nuitka executables packaged with Inno Setup. Because the installer is not signed with a paid code-signing certificate, Microsoft Edge / Windows SmartScreen may also show a warning on download.*
+## 📊 How much memory does it use?
 
-- **SHA-256:** `30e9128163d8c7c6bf5b79416b8e3604fca32963dcafb606edcb41cbff17140c`
-- [View VirusTotal report](https://www.virustotal.com/gui/file/30e9128163d8c7c6bf5b79416b8e3604fca32963dcafb606edcb41cbff17140c)
+Real numbers measured on Windows 11 (Task Manager):
 
-## Building from Source
+| Component | Memory (RAM) | CPU |
+| :--- | :--- | :--- |
+| **Background tracker (`AppTracker.exe`)** | **~2.9 MB** | **0%** |
+| **UI + Background combined** | **~44.5 MB** | **~0.2%** |
+
+---
+
+## 🛠️ Build from source
 
 ### Requirements
-
 - Windows 10 / 11
 - Python 3.10+ (`psutil`, `pystray`, `Pillow`)
-- Nuitka (optional, for compiling standalone `.exe` builds)
-- Inno Setup 6 (optional, for building the installer)
+- Nuitka *(optional, for standalone `.exe` builds)*
+- Inno Setup 6 *(optional, for building the installer)*
 
-### Run Locally
-
+### Run locally
 ```bash
 pip install psutil pystray Pillow
 pythonw tracker.pyw
