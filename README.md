@@ -41,9 +41,17 @@
 
 ---
 
-## 📸 Screenshots
+## 📸 Screenshots & Demo
 
 <img width="2688" height="1512" alt="App Tracker Themes" src="https://github.com/user-attachments/assets/14c1af46-3a91-42a8-aaed-9938b512005b" />
+
+### 🎬 Video Demo
+
+<a href="https://www.youtube.com/watch?v=8RHCsxCK0QU">
+  <img src="https://img.youtube.com/vi/8RHCsxCK0QU/maxresdefault.jpg" alt="AppTracker v1.2.0 Demo Video" width="600">
+</a>
+
+👉 **[Watch full walkthrough on YouTube (2:13)](https://www.youtube.com/watch?v=8RHCsxCK0QU)**
 
 ---
 
@@ -97,4 +105,3 @@ Real numbers measured on Windows 11 (Task Manager):
 pip install psutil pystray Pillow
 pythonw tracker.pyw
 pythonw ui.pyw
-```
