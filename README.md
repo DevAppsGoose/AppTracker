@@ -37,7 +37,7 @@
 
 > **Windows note:** The installer is not signed with a paid code-signing certificate, so Edge / SmartScreen may show an "unknown publisher" warning. Click **More info → Run anyway**.  
 > **VirusTotal:** `0/67` (`No security vendors flagged this file as malicious`).  
-> **SHA-256:** `a84e6da76e4b161e1eda7564303d17a41c9ca7e2f4dfc8c5b645ca4713e78cee` · [View report]([https://www.virustotal.com/gui/file/a84e6da76e4b161eda7564303d17a41c9ca7e2f4dfc8c5b645ca4713e78cee](https://www.virustotal.com/gui/file/a84e6da76e4b161e1eda7564303d17a41c9ca7e2f4dfc8c5b645ca4713e78cee?nocache=1))
+> **SHA-256:** `a84e6da76e4b161e1eda7564303d17a41c9ca7e2f4dfc8c5b645ca4713e78cee` · [View report](https://www.virustotal.com/gui/file/a84e6da76e4b161eda7564303d17a41c9ca7e2f4dfc8c5b645ca4713e78cee)
 
 ---
 
