@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="app-7.png" alt="AppTracker icon" width="120" height="120">
+<img src="app.png" alt="AppTracker icon" width="120" height="120">
 
 <h1>AppTracker</h1>
 
