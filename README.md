@@ -97,3 +97,4 @@ Real numbers measured on Windows 11 (Task Manager):
 pip install psutil pystray Pillow
 pythonw tracker.pyw
 pythonw ui.pyw
+```
