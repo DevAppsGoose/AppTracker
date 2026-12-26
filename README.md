@@ -1,5 +1,7 @@
 # AppTracker
 
+**English** | [Українська](README.uk.md)
+
 Lightweight Windows screen time and application usage tracker with a modern UI (**Dark**, **Light**, and **Glass** themes), system tray integration, and 100% local JSON storage.
 
 <img width="2688" height="1512" alt="App Tracker Themes" src="https://github.com/user-attachments/assets/13031361-1478-4129-9d70-e737674d7893" />
