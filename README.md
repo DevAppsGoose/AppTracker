@@ -33,7 +33,7 @@
 
 | Platform | File to download | Size |
 | :--- | :--- | :--- |
-| **Windows 10 / 11** | `AppTracker.Setup.exe` (installer) | 33.91 MB |
+| **Windows 10 / 11** | `AppTracker Setup.exe` (installer) | 33.91 MB |
 
 > **Windows note:** The installer is not signed with a paid code-signing certificate, so Edge / SmartScreen may show an "unknown publisher" warning. Click **More info → Run anyway**.  
 > **VirusTotal:** `0/67` (`No security vendors flagged this file as malicious`).  
