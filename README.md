@@ -33,11 +33,11 @@
 
 | Platform | File to download | Size |
 | :--- | :--- | :--- |
-| **Windows 10 / 11** | `AppTracker.Setup.exe` (installer) | 24.21 MB |
+| **Windows 10 / 11** | `AppTracker.Setup.exe` (installer) | 33.91 MB |
 
 > **Windows note:** The installer is not signed with a paid code-signing certificate, so Edge / SmartScreen may show an "unknown publisher" warning. Click **More info → Run anyway**.  
-> **VirusTotal:** `1/70` (`DeepInstinct` false positive typical for unsigned Nuitka/Inno Setup builds).  
-> **SHA-256:** `30e9128163d8c7c6bf5b79416b8e3604fca32963dcafb606edcb41cbff17140c` · [View report](https://www.virustotal.com/gui/file/30e9128163d8c7c6bf5b79416b8e3604fca32963dcafb606edcb41cbff17140c)
+> **VirusTotal:** `0/67` (`No security vendors flagged this file as malicious`).  
+> **SHA-256:** `a84e6da76e4b161eda7564303d17a41c9ca7e2f4dfc8c5b645ca4713e78cee` · [View report](https://www.virustotal.com/gui/file/a84e6da76e4b161eda7564303d17a41c9ca7e2f4dfc8c5b645ca4713e78cee)
 
 ---
 
@@ -80,7 +80,7 @@ Real numbers measured on Windows 11 (Task Manager):
 | Component | Memory (RAM) | CPU |
 | :--- | :--- | :--- |
 | **Background tracker (`AppTracker.exe`)** | **~2.9 MB** | **0%** |
-| **UI + Background combined** | **~44.5 MB** | **~0.2%** |
+| **UI + Background combined** | **~44.5 MB** | **~0.4%** |
 
 ---
 
