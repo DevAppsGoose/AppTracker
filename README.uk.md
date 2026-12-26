@@ -41,9 +41,17 @@
 
 ---
 
-## 📸 Скріншоти
+## 📸 Скріншоти та демо
 
 <img width="2688" height="1512" alt="App Tracker Themes" src="https://github.com/user-attachments/assets/366ee0b9-225e-48cb-8cf6-96f8526b6cf1" />
+
+### 🎬 Відео-демо
+
+<a href="https://www.youtube.com/watch?v=8RHCsxCK0QU">
+  <img src="https://img.youtube.com/vi/8RHCsxCK0QU/maxresdefault.jpg" alt="AppTracker v1.2.0 Demo Video" width="600">
+</a>
+
+👉 **[Дивитися повний огляд на YouTube (2:13)](https://www.youtube.com/watch?v=8RHCsxCK0QU)**
 
 ---
 
