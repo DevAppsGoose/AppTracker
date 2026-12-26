@@ -66,7 +66,7 @@
 
 ## 🚀 How to use
 
-1. Download and run `AppTracker.Setup.exe` (pick your language during setup).
+1. Download and run `AppTracker Setup.exe` (pick your language during setup).
 2. Open **AppTracker** — it starts tracking active windows automatically.
 3. Click the close button (**X**) to hide it to the system tray; right-click the tray icon → **Exit** to shut down completely.
 4. Customize categories, limits, themes, or export your data from the Settings panel.
